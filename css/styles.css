@@ -1,0 +1,60 @@
+@font-face{font-family:Display;src:url(../fonts/bricolage-grotesque-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Body;src:url(../fonts/instrument-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Body;src:url(../fonts/instrument-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Anton;src:url(../fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:Gothic;src:url(../fonts/unifrakturmaguntia-latin-400-normal.woff2)}
+:root{--paper:#e9e8ee;--card:#fff;--ink:#191726;--muted:#5d596e;--a:#2a3bd1;--b:#d92e55;--line:#cbc8d8;--me:var(--a)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 Body,system-ui,sans-serif}
+body.second{--me:var(--b)}
+header{padding:14px 20px;height:56px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:800 18px Display,sans-serif}
+.dots{width:34px;height:22px;background:radial-gradient(circle at 11px 11px,var(--a) 11px,transparent 12px),radial-gradient(circle at 23px 11px,#ff5c7a 11px,transparent 12px)}
+h1{font:800 clamp(2rem,8vw,3.2rem)/1.02 Display,sans-serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance;overflow-wrap:anywhere}
+h2{font:800 1.1rem Display,sans-serif;margin:28px 0 8px}
+.lead{color:var(--muted);margin:0 0 24px}
+.panel{max-width:520px;margin:0 auto;padding:24px 20px 48px}
+label,legend{display:block;font-weight:600;margin:18px 0 6px;padding:0}
+fieldset{border:0;margin:0;padding:0}
+input:not([type=radio]):not([type=range]),textarea,select{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--me)}
+textarea{resize:vertical}
+:focus-visible{outline:3px solid var(--me);outline-offset:2px}
+.seg{display:flex;gap:4px;background:#d8d6e2;padding:4px;border-radius:999px}
+.seg label{flex:1;margin:0;text-align:center;position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span,.seg button{display:block;width:100%;padding:8px 14px;border-radius:999px;cursor:pointer;border:0;background:none;font-weight:600;min-height:0}
+.seg input:checked+span,.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0003}
+.seg input:focus-visible+span{outline:3px solid var(--me)}
+.ideas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ideas button{font-weight:400;padding:4px 12px;min-height:34px;border-radius:999px;font-size:.9rem}
+.understood{min-height:1.5em;color:var(--me);font-weight:600;margin:12px 0}
+.error{color:#b0102f;margin:0 0 8px}
+.error:empty{display:none}
+button,.button{font:600 1rem Body,system-ui,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:10px;padding:11px 18px;cursor:pointer;text-decoration:none;text-align:center;min-height:46px}
+.primary{background:var(--me);border-color:var(--me);color:#fff}
+form .primary{width:100%}
+button.text{border:0;padding:8px 0;text-decoration:underline;margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.row>*{flex:1 1 150px}
+.note{color:var(--muted);font-size:.9rem}
+.stage{position:relative;height:62svh;min-height:360px}
+#viewer{position:absolute;inset:0;touch-action:none;overflow:hidden;background:#dedde5}
+#viewer canvas{width:100%!important;height:100%!important;display:block}
+.views{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(94%,420px)}
+.views button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px}
+.views{min-width:0}.views button{min-width:0}
+.views>button{flex:1}
+.flip{position:absolute;right:12px;bottom:12px;background:var(--card);border-color:var(--card);color:#191726}
+aside{padding:24px 20px 56px;max-width:640px;margin:0 auto}
+aside ul{padding-left:18px;margin:0}
+aside li{margin-bottom:6px;overflow-wrap:anywhere}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast.on{opacity:1}
+@media(min-width:900px){
+  #result-screen{display:grid;grid-template-columns:1fr 390px;height:calc(100vh - 56px)}
+  .stage{height:100%}
+  aside{overflow:auto;width:100%;background:var(--paper)}
+  aside h1{font-size:2.3rem}
+}

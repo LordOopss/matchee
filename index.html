@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MatchTee 3D</title>
+<meta name="description" content="Escriban sus gustos y vean sus camisetas en pareja en 3D.">
+<meta property="og:title" content="MatchTee 3D">
+<meta property="og:description" content="Falta tu parte para ver nuestras camisetas en match.">
+<meta name="theme-color" content="#e9e8ee">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='12' cy='16' r='10' fill='%232a3bd1'/><circle cx='20' cy='16' r='10' fill='%23ff5c7a' opacity='.8'/></svg>">
+<link rel="stylesheet" href="css/styles.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script src="vendor/lz-string.min.js" defer></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header><a class="brand" href="./"><span class="dots" aria-hidden="true"></span>MatchTee 3D</a></header>
+<noscript><p>Activa JavaScript para usar MatchTee 3D.</p></noscript>
+
+<main>
+  <section id="form-screen" class="panel" hidden>
+    <h1 id="form-title"></h1>
+    <p id="form-lead" class="lead"></p>
+    <form id="form" novalidate>
+      <label for="name">Tu nombre</label>
+      <input id="name" maxlength="24" autocomplete="given-name" required>
+      <fieldset>
+        <legend>Corte de tu camiseta</legend>
+        <div class="seg">
+          <label><input type="radio" name="cut" value="m" checked><span>Hombre</span></label>
+          <label><input type="radio" name="cut" value="f"><span>Mujer</span></label>
+        </div>
+      </fieldset>
+      <label for="tastes">Tus gustos</label>
+      <textarea id="tastes" rows="4" maxlength="600" required placeholder="Ej: oversize, gótico streetwear, tonos oscuros. O sueltas: negro, calaveras, flores"></textarea>
+      <div class="ideas" aria-label="Agregar una palabra"></div>
+      <p class="understood" id="understood" aria-live="polite"></p>
+      <p class="error" id="error" role="alert"></p>
+      <button class="primary" id="submit"></button>
+    </form>
+  </section>
+
+  <section id="share-screen" class="panel" hidden>
+    <h1>Ahora le toca a tu pareja</h1>
+    <p class="lead">Envíale este link. Cuando lo abra y escriba sus gustos, aparecen las dos camisetas.</p>
+    <input id="link" readonly aria-label="Link de invitación">
+    <div class="row">
+      <button class="primary" id="copy-invite">Copiar link</button>
+      <a class="button" id="wa-invite" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <button id="native-invite">Compartir</button>
+    </div>
+    <p class="note">Después, tu pareja te devuelve otro link con el resultado.</p>
+    <button class="text" id="same-device">Mi pareja está conmigo, llenar aquí</button>
+  </section>
+
+  <section id="result-screen" hidden>
+    <div class="stage">
+      <div id="viewer" aria-label="Camisetas en 3D. Arrastra para girar y pellizca o usa la rueda para acercar." role="img"></div>
+      <div class="views seg" id="views" role="group" aria-label="Vista"></div>
+      <button id="flip" class="flip">Ver espalda</button>
+    </div>
+    <aside>
+      <h1 id="match-title"></h1>
+      <div class="row">
+        <button class="primary" id="send-result"></button>
+        <button id="download">Descargar imagen</button>
+        <button id="copy-result">Copiar link del diseño</button>
+      </div>
+      <h2>Cómo se mezclaron</h2>
+      <ul id="summary"></ul>
+      <h2>Ajustes</h2>
+      <div class="row">
+        <button id="lead"></button>
+        <button id="swap">Cambiar colores base</button>
+        <button id="invert">Invertir una camiseta</button>
+      </div>
+      <label for="light">Iluminación</label>
+      <select id="light"><option value="estudio">Estudio</option><option value="calida">Cálida</option><option value="noche">Noche</option></select>
+      <label for="power">Intensidad</label>
+      <input type="range" id="power" min="0.5" max="1.5" step="0.05" value="1">
+      <button class="text" id="restart">Empezar otro match</button>
+    </aside>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+</body>
+</html>
